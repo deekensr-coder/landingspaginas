@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Speciaal voor {{bedrijf}}</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink: #1a1916;
+      --ink-muted: #6b6a65;
+      --ink-faint: #b0afa9;
+      --paper: #f9f7f4;
+      --paper-warm: #f0ede8;
+      --accent: #2e5cdc;
+      --accent-light: #e8edfc;
+      --border: rgba(26,25,22,0.10);
+      --radius: 4px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 20px 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(249,247,244,0.88);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-label {
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .nav-cta {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent);
+      text-decoration: none;
+      border: 1px solid var(--accent);
+      padding: 7px 18px;
+      border-radius: 100px;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .nav-cta:hover {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      padding: 160px 48px 100px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-light);
+      padding: 6px 14px;
+      border-radius: 100px;
+      margin-bottom: 36px;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      display: block;
+      width: 6px;
+      height: 6px;
+      background: var(--accent);
+      border-radius: 50%;
+    }
+
+    .hero h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(42px, 6vw, 72px);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 28px;
+      max-width: 780px;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .hero-sub {
+      font-size: 18px;
+      font-weight: 300;
+      line-height: 1.65;
+      color: var(--ink-muted);
+      max-width: 520px;
+      margin-bottom: 48px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: var(--ink);
+      color: var(--paper);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 500;
+      padding: 14px 32px;
+      border-radius: 100px;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+      letter-spacing: 0.01em;
+    }
+
+    .btn-primary:hover { background: #000; transform: translateY(-1px); }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--ink-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .btn-ghost:hover { color: var(--ink); }
+
+    .btn-ghost::after {
+      content: '→';
+      transition: transform 0.2s;
+    }
+
+    .btn-ghost:hover::after { transform: translateX(3px); }
+
+    /* ── DIVIDER ── */
+    .divider {
+      width: calc(100% - 96px);
+      max-width: 900px;
+      margin: 0 auto;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ── NUMBERS ── */
+    .numbers {
+      padding: 80px 48px;
+      max-width: 900px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 48px;
+    }
+
+    .number-item {}
+
+    .number-value {
+      font-family: 'DM Serif Display', serif;
+      font-size: 48px;
+      color: var(--ink);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .number-label {
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+
+    /* ── OFFER SECTION ── */
+    .offer {
+      background: var(--paper-warm);
+      padding: 96px 48px;
+    }
+
+    .offer-inner {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      margin-bottom: 48px;
+    }
+
+    .offer-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+    }
+
+    .offer-card {
+      background: var(--paper);
+      padding: 40px;
+    }
+
+    .offer-card:first-child { border-radius: 4px 0 0 4px; }
+    .offer-card:last-child { border-radius: 0 4px 4px 0; }
+
+    .offer-number {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      color: var(--ink-faint);
+      margin-bottom: 24px;
+    }
+
+    .offer-card h3 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 24px;
+      font-weight: 400;
+      color: var(--ink);
+      margin-bottom: 12px;
+      line-height: 1.2;
+    }
+
+    .offer-card p {
+      font-size: 15px;
+      font-weight: 300;
+      color: var(--ink-muted);
+      line-height: 1.65;
+    }
+
+    /* ── PERSONAL MSG ── */
+    .personal {
+      padding: 96px 48px;
+      max-width: 900px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 64px;
+      align-items: start;
+    }
+
+    .personal-meta {
+      padding-top: 8px;
+    }
+
+    .personal-meta .section-label { margin-bottom: 16px; }
+
+    .personal-company {
+      font-family: 'DM Serif Display', serif;
+      font-size: 28px;
+      line-height: 1.15;
+      color: var(--ink);
+    }
+
+    .personal-body h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 32px;
+      font-weight: 400;
+      line-height: 1.25;
+      margin-bottom: 20px;
+      color: var(--ink);
+    }
+
+    .personal-body p {
+      font-size: 16px;
+      font-weight: 300;
+      color: var(--ink-muted);
+      line-height: 1.75;
+      margin-bottom: 16px;
+    }
+
+    /* ── CTA FOOTER ── */
+    .cta-footer {
+      background: var(--ink);
+      padding: 96px 48px;
+      text-align: center;
+    }
+
+    .cta-footer h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(32px, 4vw, 52px);
+      color: var(--paper);
+      font-weight: 400;
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+
+    .cta-footer h2 em {
+      font-style: italic;
+      opacity: 0.6;
+    }
+
+    .cta-footer p {
+      font-size: 16px;
+      font-weight: 300;
+      color: rgba(249,247,244,0.55);
+      margin-bottom: 40px;
+    }
+
+    .btn-inverse {
+      display: inline-block;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 500;
+      padding: 14px 36px;
+      border-radius: 100px;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+
+    .btn-inverse:hover { opacity: 0.88; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 640px) {
+      nav { padding: 16px 24px; }
+      .hero { padding: 120px 24px 72px; }
+      .divider { width: calc(100% - 48px); }
+      .numbers { padding: 56px 24px; grid-template-columns: 1fr; gap: 32px; }
+      .offer { padding: 64px 24px; }
+      .offer-grid { grid-template-columns: 1fr; }
+      .offer-card:first-child { border-radius: 4px 4px 0 0; }
+      .offer-card:last-child { border-radius: 0 0 4px 4px; }
+      .personal { padding: 64px 24px; grid-template-columns: 1fr; gap: 32px; }
+      .cta-footer { padding: 64px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <span class="nav-label">Speciaal voor {{bedrijf}}</span>
+    <a href="#contact" class="nav-cta">Gesprek inplannen</a>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-eyebrow">Persoonlijk voorstel</div>
+    <h1>Hé {{voornaam}},<br>dit is <em>speciaal</em><br>voor jou gemaakt.</h1>
+    <p class="hero-sub">
+      Ik heb gekeken naar wat {{bedrijf}} doet en zie een concrete kans om samen iets te bouwen dat echt werkt. Geen generieke pitch — dit is voor jullie specifiek.
+    </p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Plan een gesprek →</a>
+      <a href="#aanbod" class="btn-ghost">Bekijk het voorstel</a>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="numbers">
+    <div class="number-item">
+      <div class="number-value">3×</div>
+      <div class="number-label">meer conversie met gepersonaliseerde outreach</div>
+    </div>
+    <div class="number-item">
+      <div class="number-value">14d</div>
+      <div class="number-label">gemiddelde tijd tot eerste resultaat</div>
+    </div>
+    <div class="number-item">
+      <div class="number-value">100%</div>
+      <div class="number-label">focus op jullie specifieke situatie</div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="offer" id="aanbod">
+    <div class="offer-inner">
+      <p class="section-label">Wat ik voor {{bedrijf}} kan doen</p>
+      <div class="offer-grid">
+        <div class="offer-card">
+          <div class="offer-number">01</div>
+          <h3>Strategie op maat</h3>
+          <p>Geen template-aanpak. Ik kijk naar jullie markt, jullie klanten en jullie positie — en bouw daar een aanpak omheen die past.</p>
+        </div>
+        <div class="offer-card">
+          <div class="offer-number">02</div>
+          <h3>Snelle implementatie</h3>
+          <p>Ik werk resultaatgericht. Binnen twee weken weet je of het werkt — geen maandenlange trajecten zonder tastbare output.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="personal">
+    <div class="personal-meta">
+      <p class="section-label">Gericht aan</p>
+      <div class="personal-company">{{bedrijf}}</div>
+    </div>
+    <div class="personal-body">
+      <h2>Waarom ik specifiek naar jullie keek</h2>
+      <p>
+        Ik stuur deze pagina niet naar iedereen. Ik zag iets bij {{bedrijf}} wat mij triggerde — een kans die de meeste mensen over het hoofd zien, maar waar ik concrete ideeën over heb.
+      </p>
+      <p>
+        Hé {{voornaam}}, ik zou het waarderen als we even een kwartier kunnen praten. Niet om te verkopen, maar om te kijken of er iets is wat voor jullie werkt. Als er geen match is, is dat ook prima — dan weet je het snel.
+      </p>
+    </div>
+  </section>
+
+  <section class="cta-footer" id="contact">
+    <h2>Klaar om te praten,<br><em>{{voornaam}}?</em></h2>
+    <p>Kies een moment dat uitkomt — het duurt niet langer dan 15 minuten.</p>
+    <a href="mailto:jouw@emailadres.nl?subject=Gesprek%20over%20{{bedrijf}}" class="btn-inverse">Plan een gesprek in</a>
+  </section>
+
+</body>
+</html>
