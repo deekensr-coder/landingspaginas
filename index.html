@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gezinsboodschappen</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="app">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="logo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2"
+           stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+        <line x1="3" y1="6" x2="21" y2="6"/>
+        <path d="M16 10a4 4 0 01-8 0"/>
+      </svg>
+    </div>
+    <div class="header-text">
+      <div class="title">Gezinsboodschappen</div>
+      <div class="subtitle">Gedeelde lijst</div>
+    </div>
+  </div>
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <button class="tab active" onclick="showTab('lijst')">Boodschappenlijst</button>
+    <button class="tab" onclick="showTab('overzicht')">Overzicht</button>
+  </div>
+
+  <!-- Tab: lijst -->
+  <div id="tab-lijst">
+    <div class="input-card">
+      <div class="input-row">
+        <input type="text" id="newItem" placeholder="Voeg een boodschap toe..."
+               onkeydown="if(event.key==='Enter') addItem()" />
+        <button class="add-btn" onclick="addItem()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"
+               stroke-linecap="round">
+            <line x1="12" y1="5" x2="12" y2="19"/>
+            <line x1="5" y1="12" x2="19" y2="12"/>
+          </svg>
+        </button>
+      </div>
+      <div class="cat-pills" id="catPills"></div>
+    </div>
+
+    <div class="saving" id="savingMsg"></div>
+    <div id="lijst-content"></div>
+  </div>
+
+  <!-- Tab: overzicht -->
+  <div id="tab-overzicht" style="display:none;">
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-n" id="st-total">0</div>
+        <div class="stat-l">Totaal</div>
+      </div>
+      <div class="stat">
+        <div class="stat-n" id="st-open">0</div>
+        <div class="stat-l">Te halen</div>
+      </div>
+      <div class="stat">
+        <div class="stat-n" id="st-done">0</div>
+        <div class="stat-l">Afgevinkt</div>
+      </div>
+    </div>
+    <div class="prog-wrap">
+      <div class="prog-bar" id="progBar" style="width:0%"></div>
+    </div>
+    <div class="ov-grid" id="overzicht-content"></div>
+    <button class="clear-btn" onclick="clearDone()">Verwijder alle afgevinkten</button>
+  </div>
+
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
